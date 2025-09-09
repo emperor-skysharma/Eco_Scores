@@ -1,0 +1,34 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18.x]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 8
+      - name: Install root
+        run: pnpm install
+      - name: Install server
+        run: pnpm --filter server install
+      - name: Prisma DB push
+        working-directory: server
+        run: pnpm exec prisma db push
+      - name: Seed DB
+        working-directory: server
+        run: node prisma/seed.js
+      - name: Run server tests
+        run: pnpm --filter server test
+      - name: Install client
+        run: pnpm --filter client install
+      - name: Lint client (skip if none)
+        run: echo "Add client lint step if desired"
