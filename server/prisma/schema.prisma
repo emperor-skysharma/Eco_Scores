@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         Int            @id @default(autoincrement())
+  name       String
+  email      String         @unique
+  password   String
+  role       String         @default("student")
+  schoolId   Int?
+  createdAt  DateTime       @default(now())
+  submissions Submission[]
+  ecoLogs     EcoPointsLog[]
+}
+
+model School {
+  id    Int    @id @default(autoincrement())
+  name  String
+  city  String?
+  state String?
+}
+
+model Module {
+  id      Int    @id @default(autoincrement())
+  title   String
+  grade   String?
+  content String?
+}
+
+model Challenge {
+  id          Int    @id @default(autoincrement())
+  title       String
+  description String?
+  points      Int    @default(10)
+  scope       String @default("school")
+}
+
+model Submission {
+  id          Int       @id @default(autoincrement())
+  userId      Int
+  challengeId Int
+  mediaUrl    String
+  status      String    @default("PENDING")
+  submittedAt DateTime
+  verifiedAt  DateTime?
+  verification Json?
+  user        User      @relation(fields: [userId], references: [id])
+}
+
+model Badge {
+  id   Int    @id @default(autoincrement())
+  name String
+  icon String?
+}
+
+model EcoPointsLog {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  sourceType String
+  sourceId   String
+  points     Int
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id])
+}
