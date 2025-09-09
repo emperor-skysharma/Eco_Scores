@@ -1,0 +1,39 @@
+# Node
+node_modules/
+**/node_modules/
+
+# pnpm
+pnpm-lock.yaml
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Build artifacts
+**/dist/
+**/build/
+**/.vite/
+**/.cache/
+**/.next/
+
+# Prisma
+**/prisma/dev.db*
+**/prisma/*.db*
+
+# Uploads
+server/uploads/
+
+# Coverage
+coverage/
+
+# Editor
+.vscode/
+.idea/
+.DS_Store
